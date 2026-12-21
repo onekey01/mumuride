@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><script>if(location.hostname==="www.mumuride.com")location.replace("https://mumuride.com"+location.pathname+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무무 라이딩 — 옷걸이가 된 실내자전거를 다시 달리게</title>
+<meta name="description" content="실제 국내 자전거 코스를 3D로 달리는 실내자전거 앱. 나만의 펫과 함께 달리고, 소모한 칼로리만큼 경험치를 모아요.">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#fff}
+.top{position:fixed;left:0;right:0;background:transparent;transition:background .3s}
+.top.solid{background:rgba(27,35,45,.96)}
+.top .cta{margin-left:auto;background:var(--acc);color:#fff;font-weight:800;padding:10px 22px;border-radius:999px;white-space:nowrap}
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#111;color:#fff;display:grid;place-items:center;text-align:center}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.15) 50%,rgba(0,0,0,.35))}
+.hero .in{position:relative;z-index:2;padding:0 20px}
+.hero h1{font-size:64px;line-height:1.15;margin:0 0 20px;letter-spacing:-2px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.hero p{font-size:19px;margin:0 0 28px;color:#eef2f5}
+.pill{display:inline-block;background:#fff;color:var(--ink);font-weight:900;padding:14px 30px;border-radius:999px;font-size:17px}
+.pill.or{background:var(--acc);color:#fff}
+.hero .pause{position:absolute;z-index:3;right:24px;bottom:24px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);cursor:pointer;font-weight:900}
+.wrapx{max-width:1200px;margin:0 auto;padding:0 24px}
+.promo{margin:40px auto 0;max-width:1240px;border-radius:24px;padding:48px 56px;color:#fff;background:linear-gradient(120deg,#f28c1b,#f25b3a 55%,#c2408f);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.promo h2{font-size:38px;line-height:1.2;margin:0 0 12px}
+.promo p{margin:0 0 22px;color:#fff3ea}
+.promo ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.promo li{background:rgba(255,255,255,.16);border-radius:14px;padding:14px 18px;font-weight:700}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin:110px auto}
+.feat.rev .media{order:2}
+.feat .media{border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12);aspect-ratio:16/9;background:#222}
+.feat .media video,.feat .media img{width:100%;height:100%;object-fit:cover;display:block}
+.feat h2{font-size:42px;line-height:1.2;margin:0 0 16px;letter-spacing:-1px}
+.feat p{font-size:17px;color:#4a525c;margin:0 0 20px}
+.feat .tags{display:flex;flex-wrap:wrap;gap:8px}
+.feat .tags span{background:#fff2df;color:var(--acc);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:30px 0 0}
+.g{background:#f7f5f1;border-radius:18px;padding:24px}
+.g i{font-style:normal;font-size:30px}
+.g b{display:block;margin:10px 0 6px;font-size:17px}
+.g p{margin:0;font-size:14px;color:#5b636d}
+.center{text-align:center}
+.intro{max-width:1240px;margin:40px auto 0;padding:0 24px}
+.intro-in{border-radius:24px;padding:36px;background:linear-gradient(120deg,#f28c1b,#f25b3a 55%,#c2408f);color:#fff;text-align:center}
+.intro h2{font-size:34px;margin:0 0 20px;letter-spacing:-1px}
+.intro video{width:100%;border-radius:16px;display:block;background:#000;aspect-ratio:16/9}
+.grid8{display:flex;flex-wrap:wrap;justify-content:center}.grid8 .g{flex:0 0 calc(25% - 14px)}
+.media.need{background:linear-gradient(135deg,#fff4e3,#ffe0b8);display:grid;place-items:center;aspect-ratio:auto;padding:28px 0}
+.need-in{width:86%;display:grid;gap:10px}
+.need-in .row{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.need-in .row i{font-style:normal;font-size:26px}
+.need-in .row div{flex:1}.need-in .row b{display:block;font-size:16px}.need-in .row span{font-size:13px;color:#6b7480}
+.need-in .row em{font-style:normal;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--acc);color:#fff}
+.need-in .warn{background:#fff;border:2px solid #f25b3a;color:#b8361d;font-weight:700;font-size:13px;border-radius:12px;padding:10px 14px}
+.need-in .row.have em{background:#e7ecef;color:#4a525c}
+.sect{margin:110px auto}
+.sect h2{font-size:40px;letter-spacing:-1px;margin:0 0 10px}
+.sect .lead{color:#5b636d;font-size:17px;margin:0}
+.feeds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.feed{border-radius:18px;overflow:hidden;background:#f7f5f1}
+.feed .ph{aspect-ratio:4/5;background:linear-gradient(135deg,#ffe7b8,#ffc27a);display:grid;place-items:center;font-size:48px}
+.feed .cap{padding:14px 16px;font-size:14px}
+.feed .cap b{display:block;color:var(--acc)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:34px auto 0}
+.plan{border:2px solid #ece7de;border-radius:22px;padding:32px;text-align:left;position:relative}
+.plan.best{border-color:var(--acc)}
+.plan .badge{position:absolute;top:-14px;left:28px;background:var(--acc);color:#fff;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px}
+.plan h3{margin:0 0 4px;font-size:22px}
+.plan .price{font-size:34px;font-weight:900;margin:10px 0 4px}
+.plan .price small{font-size:15px;color:#6b7480;font-weight:600}
+.plan ul{padding-left:20px;margin:18px 0 24px}
+.plan li{margin:6px 0}
+.faq{max-width:860px;margin:30px auto 0;text-align:left}
+.faq details{border-bottom:1px solid #ece7de;padding:18px 4px}
+.faq summary{font-weight:800;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--acc);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:#4a525c;margin:12px 0 0}
+@media(max-width:900px){.hero h1{font-size:40px}.promo,.feat,.plans{grid-template-columns:1fr}.feat.rev .media{order:0}.grid8 .g{flex-basis:calc(50% - 9px)}.promo{margin:20px;padding:32px 24px}.feat h2,.sect h2{font-size:30px}.top .cta{padding:8px 14px;font-size:14px}}
+</style></head><body>
+<div class="top" id="top"><div class="wrap">
+<a class="logo" href="index.html"><i>🚴</i>무무 <b>라이딩</b></a>
+<nav class="menu"><a href="#how">작동 방식</a><a href="#courses">코스</a><a href="#plans">요금</a><a href="#faq">자주 묻는 질문</a></nav>
+<a class="cta" href="app/">🚴 라이딩 가기</a>
+</div></div>
+
+<section class="hero">
+<video id="hv" src="img/velodrome_hd2.mp4" poster="img/velodrome_hd.jpg" autoplay muted loop playsinline></video>
+<div class="in"><h1>옷걸이가 된 실내자전거,<br>다시 달리게</h1><p>실제 국내 자전거 코스를 3D로 달리고, 나만의 펫과 함께해요.</p><a class="pill" href="#intro">▶ 설명 내용을 한눈에</a></div>
+<button class="pause" id="hp" aria-label="일시정지">II</button>
+</section>
+
+<section class="intro" id="intro"><div class="intro-in">
+<h2>무무 라이딩, 1분 만에 보기</h2>
+<video id="iv" src="img/intro_s.mp4" poster="img/intro.jpg" controls playsinline preload="metadata"></video>
+</div></section>
+
+<!-- 무료 테스트 안내 (2026-12-21 무무 님: 브라우저로 시작, 선착순 100명 — 아이폰 이용자는 실제로 탈 수 없어 인원에서 뺌) -->
+<div class="promo" id="tester-info">
+<div><h2>2월까지<br>무료 테스트</h2><p>안드로이드·PC <b>크롬</b> 이용자 <b>선착순 100명</b>과 함께 달리며 다듬어요. 설치 없이 브라우저에서 바로 시작해요.</p><a class="pill" href="tester.html">무료 테스트 안내</a></div>
+<ul><li>🎁 오류 신고·기록으로 도움 주신 분: 유료 전환 후 1개월 무료</li><li>💻 안드로이드 폰·태블릿, PC의 크롬</li><li>🍎 아이폰·아이패드는 둘러보기만 가능해 인원에 넣지 않아요</li></ul>
+</div>
+
+<div class="wrapx">
+<section class="feat" id="courses">
+<div class="media"><video src="img/namsan.mp4" poster="img/namsan.jpg" autoplay muted loop playsinline></video></div>
+<div><h2>실내에서<br>실외를 달려요</h2><p>남산 업힐을 시작으로 실제 국내 자전거 코스를 3D로 옮기고 있어요. 가로수·인도·가로등·표지판 같은 길가 풍경을 살리고, 오르막 경사는 그대로 페달에 전해져요.</p><div class="tags"><span>남산 업힐</span><span>경주 보문호</span><span>춘천 의암호</span><span>강릉 경포</span><span>한강</span></div></div>
+</section>
+
+<section class="feat rev">
+<div class="media"><img src="img/pet.jpg" alt="고양이 펫과 캐릭터"></div>
+<div><h2>나만의 펫과<br>함께 달려요</h2><p>지금은 고양이 9종과 강아지 7종이 준비되어 있어요. 마음에 드는 펫을 데려와 이름을 지어 주고, 바탕색과 무늬를 골라 나만의 펫으로 꾸며 보세요. 펫은 레벨 3부터 선택 가능하며 라이딩 내내 옆에서 함께 달려요.</p><div class="tags"><span>고양이 9종</span><span>강아지 7종</span><span>색·무늬 꾸미기</span><span>이름 짓기</span><span>레벨 3부터</span></div></div>
+</section>
+
+<section class="feat">
+<div class="media need"><div class="need-in"><div class="row have"><i>🚲</i><div><b>실내자전거</b><span>옷걸이로 쓰던 그 자전거 그대로</span></div><em>있어요</em></div><div class="row"><i>⚙️</i><div><b>블루투스 케이던스 센서</b><span>크랭크에 붙이는 센서 · 블루투스 지원 필수</span></div><em>주문</em></div><div class="row"><i>❤️</i><div><b>블루투스 심박계</b><span>가슴띠 또는 암밴드 · 블루투스 지원 필수</span></div><em>주문</em></div><div class="row have"><i>📱</i><div><b>안드로이드 기기</b><span>태블릿이나 휴대폰</span></div><em>있어요</em></div><div class="warn">⚠️ ANT+만 지원하는 센서는 연결되지 않아요. 구매 전 「블루투스(Bluetooth)」 지원을 꼭 확인하세요.</div></div></div>
+<div><h2>옷걸이가 된 실내자전거,<br>블루투스 센서 두 개면 충분해요</h2><p>옷걸이로 쓰고 있는 실내자전거에 <b>블루투스</b> 심박계와 <b>블루투스</b> 케이던스 센서만 추가로 주문하세요. ANT+만 지원하는 제품은 연결되지 않으니, 살 때 「블루투스 지원」 표시를 꼭 확인해 주세요. 비가 오든 눈이 오든, 날씨에 구애받지 말고 오늘부터 운동을 시작해 보세요.</p><div class="tags"><span>블루투스 케이던스 센서</span><span>블루투스 심박계</span><span>날씨 걱정 없음</span></div></div>
+</section>
+
+<section class="feat rev">
+<div class="media"><video src="img/velodrome_hd2.mp4" poster="img/velodrome_hd.jpg" autoplay muted loop playsinline></video></div>
+<div><h2>달리며 소모한 칼로리만큼<br>경험치가 쌓여요</h2><p>심박수로 계산한 소모 칼로리 10kcal마다 경험치 1이 쌓여요. 경험치로 레벨을 올려 새 코스를 열고, 옷·헬멧·자전거·펫·펫 꾸미기까지 <b>앱 안에서 구매하는 모든 아이템은 달리며 쌓은 경험치로 모두 살 수 있어요.</b> 아이템을 구매하기 위해 열심히 달려봐요.</p><div class="tags"><span>10kcal = 경험치 1</span><span>레벨마다 새 코스</span><span>모든 아이템 경험치로 구매</span></div></div>
+</section>
+
+<section class="feat">
+<div class="media" style="aspect-ratio:auto;max-width:420px;justify-self:center;background:none;box-shadow:none"><img src="img/proof.jpg" alt="남산 업힐 라이딩 인증샷" style="border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.15)"></div>
+<div><h2>라이딩 기록을<br>SNS에 공유해 보세요</h2><p>라이딩이 끝나면 나와 펫이 달리는 장면, 달린 코스 지도, 거리·시간·오른 높이·칼로리·심박이 한 장에 담겨요. 내려받아 SNS에 바로 공유해 보세요.</p><div class="tags"><span>코스 지도</span><span>운동 기록</span><span>내려받기·공유</span></div></div>
+</section>
+
+<section class="sect center">
+<h2>무무 라이딩으로 할 수 있는 것</h2><p class="lead">실내자전거와 안드로이드 기기나 PC(크롬), 블루투스 센서 2종(케이던스·심박)이면 시작할 수 있어요.</p>
+<div class="grid8">
+<div class="g"><i>🗺️</i><b>실제 국내 코스</b><p>실제 길 모양과 오르막을 3D로</p></div>
+<div class="g"><i>🌦️</i><b>현지 날씨·바람</b><p>코스 현지의 실제 날씨가 화면에</p></div>
+<div class="g"><i>🍂</i><b>계절과 밤낮</b><p>절기에 맞춰 바뀌는 나무, 노을과 별</p></div>
+<div class="g"><i>🐈</i><b>함께 달리는 펫</b><p>고양이 9종·강아지 7종, 색·무늬 꾸미기</p></div>
+<div class="g"><i>🔥</i><b>칼로리와 경험치</b><p>심박 기반 칼로리, 소모한 만큼 성장</p></div>
+<div class="g"><i>📸</i><b>라이딩 인증샷</b><p>달린 코스·거리·칼로리를 한 장에</p></div>
+<div class="g"><i>☁️</i><b>어디서나 같은 기록</b><p>구글 로그인으로 기기 간 이어 쓰기</p></div>
+</div></section>
+
+
+
+<section class="sect center" id="plans">
+<h2>요금</h2><p class="lead">코스·펫·아이템은 모두 경험치로 얻어요. 돈을 내는 건 거리뿐이에요.</p>
+<div class="plans">
+<div class="plan"><h3>무료</h3><div class="price">0원</div><ul><li>매달 25km까지 라이딩</li><li>모든 코스·펫·아이템을 경험치로</li><li>로비·결과 화면 배너 광고 (라이딩 중에는 없음)</li><li>센서가 없어도 시험 모드로 체험 (경험치 없음)</li></ul><a class="pill" style="background:#1b232d;color:#fff" href="tester.html">테스터 신청</a></div>
+<div class="plan best"><span class="badge">2027년 4월부터</span><h3>정기 구독</h3><div class="price">6,900원 <small>/월</small></div><div style="color:#6b7480;font-size:14px">연간 구독 59,000원 (약 2개월 무료)</div><ul><li>거리 제한 없이 무제한 라이딩</li><li>광고 없음</li><li>그 밖의 추가 결제 없음</li></ul><a class="pill or" href="tester.html">테스터 혜택: 1개월 무료</a></div>
+</div></section>
+
+<section class="sect" id="faq">
+<h2 class="center">자주 묻는 질문</h2>
+<div class="faq">
+<details><summary>무엇이 필요한가요?</summary><p>실내자전거와 안드로이드 태블릿·휴대폰 또는 PC, 그리고 블루투스 센서 두 가지가 필요해요. 설치 없이 <b>크롬</b>에서 바로 열려요(처음 한 번 크롬 메뉴 ⋮ → 「앱 설치」를 누르면 다음부터 아이콘으로 열려요).</p><p><b>블루투스 케이던스 센서</b> — 크랭크에 달아 페달 회전수를 재요. 화면 속 속도가 이 값으로 정해져요.<br><b>블루투스 심박계</b> — 가슴띠나 암밴드로 심박수를 재요. 심박수로 소모 칼로리를 계산하고, 그 칼로리가 경험치로 쌓여요.</p><p>⚠️ 두 센서 모두 <b>블루투스(Bluetooth)를 지원하는 제품</b>이어야 해요. ANT+만 지원하는 센서는 연결되지 않으니 구매 전에 꼭 확인해 주세요.</p><p>센서를 사기 전에는 <b>시험 모드</b>로 라이딩을 미리 체험할 수 있어요. 다만 시험 모드에서는 경험치가 쌓이지 않아요.</p></details>
+<details><summary>화면 속 속도는 어떻게 정해지나요?</summary><p>케이던스 센서로 잰 페달 회전수가 화면 속 속도를 정해요. 페달을 빨리 돌릴수록 속도가 올라가고, 몸무게와 오르막 경사, 바람까지 반영해 실제 자전거처럼 오르막에서는 느려지고 내리막에서는 빨라져요.</p><p>페달을 빠르게 돌리면 속도감 있는 라이딩을 즐길 수 있어요. 다만 경험치는 속도가 아니라 소모 칼로리로 쌓이기 때문에, 경험치를 빨리 쌓고 싶다면 실내자전거의 페달 저항을 올려 <b>심박수를 올려 주세요.</b></p></details>
+<details><summary>칼로리는 어떻게 계산하나요?</summary><p>심박계로 잰 심박수에 몸무게·나이·성별을 함께 넣어 1분마다 소모 칼로리를 계산해요. 같은 시간을 달려도 심박수가 높을수록 칼로리가 많이 계산돼요.</p><p>심박계가 연결되지 않으면 페달 회전수로 칼로리를 추정하고, 화면에 「추정」이라고 표시해요. 정확한 기록을 위해 심박계 사용을 권해요.</p></details>
+<details><summary>경험치는 어떻게 쌓이나요?</summary><p>달리며 소모한 칼로리 10kcal마다 경험치 1이 쌓여요. 예를 들어 한 번 달려 300kcal를 쓰면 경험치 30을 얻어요.</p><p>경험치로 레벨을 올려 새 코스를 열고, 상점의 옷·헬멧·자전거·펫·펫 꾸미기 아이템을 모두 살 수 있어요. 시험 모드에서는 경험치가 쌓이지 않아요.</p></details>
+<details><summary>아이폰에서도 되나요?</summary><p>아이폰·아이패드에서는 크롬 앱을 설치해도 실내자전거 <b>블루투스 연결이 되지 않아요</b>(애플이 모든 브라우저에 사파리 방식을 쓰게 하기 때문이에요). 코스 둘러보기와 시험 모드만 가능하니, 달리실 때는 안드로이드 기기나 PC의 크롬을 써 주세요.</p></details>
+<details><summary>무료로 얼마나 탈 수 있나요?</summary><p>매달 25km까지 무료예요. 코스 열기, 상점, 펫은 모두 경험치로 얻기 때문에 무료로도 앱의 모든 재미를 즐길 수 있어요.</p></details>
+<details><summary>어떤 기기에서 잘 돌아가나요?</summary><p>3D 화면을 쓰기 때문에 너무 저가형인 태블릿에서는 느릴 수 있어요. 설정에서 그래픽 품질을 높음·보통·낮음으로 바꿀 수 있어요.</p><p>기기 사양에 따라 화면이 끊길 수 있으니, 센서를 사기 전에 <b>시험 모드로 테스트를 먼저 해 주세요.</b> 시험 모드는 센서 없이도 라이딩 화면을 그대로 돌려 볼 수 있어요.</p></details>
+<details><summary>기록은 어디에 저장되나요?</summary><p>구글 계정으로 로그인하면 태블릿과 PC 등 여러 기기에서 같은 기록을 이어 쓸 수 있어요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인해 주세요.</p></details>
+</div></section>
+</div>
+
+<footer>© 2026 무무 스튜디오 · 문의 <a href="mailto:moomooissue@gmail.com">moomooissue@gmail.com</a><br><br><a href="privacy.html">개인정보처리방침</a><a href="delete-account.html">계정 삭제 요청</a><a href="tester.html">무료 테스트</a><a href="report.html">오류 신고</a></footer>
+<script>
+const top_=document.getElementById('top');addEventListener('scroll',()=>top_.classList.toggle('solid',scrollY>60));
+const v=document.getElementById('hv'),b=document.getElementById('hp');b.onclick=()=>{if(v.paused){v.play();b.textContent='II'}else{v.pause();b.textContent='▶'}};
+document.querySelector('a[href="#intro"]').addEventListener('click',()=>setTimeout(()=>{const x=document.getElementById('iv');x.play&&x.play().catch(()=>{})},600));
+</script>
+</body></html>

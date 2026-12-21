@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><script>if(location.hostname==="www.mumuride.com")location.replace("https://mumuride.com"+location.pathname+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오류 신고 — 무무 라이딩</title><meta name="description" content="무무 라이딩 오류 신고"><link rel="stylesheet" href="style.css"><style>.note{border-radius:12px;padding:12px 14px;margin:12px 0}.note.ok{background:rgba(60,207,122,.1);border:1px solid rgba(60,207,122,.45)}.note.warn{background:rgba(255,107,91,.1);border:1px solid rgba(255,107,91,.5)}
+#report label{display:block;margin:14px 0 6px;font-weight:700}#report textarea,#report select{width:100%;font:inherit;font-size:16px;border:1px solid #ccc;border-radius:10px;padding:10px;box-sizing:border-box}#report textarea{min-height:130px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:96px;height:72px;object-fit:cover;border-radius:8px}.hide{display:none}#report button{font:inherit;font-size:17px;padding:12px 18px;border-radius:12px;cursor:pointer}.sub{opacity:.75}</style>
+</head><body>
+<div class="top"><div class="wrap">
+<a class="logo" href="index.html"><i>🚴</i>무무 <b>라이딩</b></a>
+<nav class="menu"><a href="index.html#news">새소식</a><a href="index.html#courses">코스 소개</a><a href="index.html#shop">경험치 상점</a><a href="index.html#feed">라이딩 기록</a><a href="privacy.html">고객지원</a></nav>
+</div><a class="start" href="app/">RIDE START<small>라이딩 시작</small></a></div>
+<main class="doc">
+<h1 class="page">오류 신고</h1>
+<section id="report">
+    
+    <p class="sub">어떤 화면에서 무엇이 이상했는지 적고, 화면 사진을 붙여 주세요. 사진은 보내기 전에 작게 줄여서 올려요.</p>
+    <div id="loginBox">
+      <button id="btnLogin">구글로 로그인하고 신고하기</button>
+      <p class="sub" style="margin-top:8px">로그인해야 참여자 혜택(유료 전환 후 1개월 무료)을 드릴 수 있어요.</p>
+    </div>
+    <form id="form" class="hide">
+      <p id="who" class="sub"></p>
+      <label for="kind">어떤 문제인가요?</label>
+      <select id="kind">
+        <option>화면·그래픽이 이상해요</option>
+        <option>자전거·심박계 연결이 안 돼요</option>
+        <option>기록·경험치가 이상해요</option>
+        <option>느리거나 멈춰요</option>
+        <option>기타·제안</option>
+      </select>
+      <label for="course">어느 코스였나요? (모르면 비워 두세요)</label>
+      <select id="course"><option value="">모름 / 코스와 상관없음</option></select>
+      <label for="text">내용</label>
+      <textarea id="text" placeholder="예) 강릉 코스 2 km쯤에서 나무가 물 위에 떠 있어요" maxlength="3000" required></textarea>
+      <label for="pics">화면 사진 (최대 3장)</label>
+      <input id="pics" type="file" accept="image/*" multiple>
+      <div class="thumbs" id="thumbs"></div>
+      <div style="margin-top:16px"><button class="primary" id="send" type="submit">보내기</button></div>
+      <div id="sendMsg"></div>
+    </form>
+  </section>
+</main>
+<script>window.__env=(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))?"아이폰·아이패드":/Android/.test(navigator.userAgent)?"안드로이드":"PC";</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+import { FIREBASE } from './firebaseConfig.js';
+
+const $ = (id) => document.getElementById(id);
+const ua = navigator.userAgent, bt = 'bluetooth' in navigator, env = window.__env;
+const COURSES = ['남산공원길', '강릉 경포호', '한강', '올림픽공원', '경주 보문호', '춘천 의암호', '북악', '제주', '기타'];
+for (const c of COURSES) { const o = document.createElement('option'); o.textContent = c; $('course').appendChild(o); }
+
+const app = initializeApp(FIREBASE), auth = getAuth(app), db = getFirestore(app);
+let user = null;
+onAuthStateChanged(auth, (u) => { user = u; $('loginBox').classList.toggle('hide', !!u); $('form').classList.toggle('hide', !u); if (u) $('who').textContent = (u.displayName || '') + ' 님으로 보냅니다'; });
+$('btnLogin').onclick = async () => { const p = new GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' }); try { await signInWithPopup(auth, p); } catch (e) { if (e.code === 'auth/popup-blocked') await signInWithRedirect(auth, p); } };
+
+// 사진 줄이기: 긴 변 1,280px, webp(안 되면 jpeg). 세 장 합쳐 약 700 KB 를 넘으면 더 줄임 (Firestore 문서 하나 1 MB 한도)
+const shrink = (file, side, q) => new Promise((res, rej) => { const img = new Image(); img.onload = () => { const k = Math.min(1, side / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); let d = c.toDataURL('image/webp', q); if (!d.startsWith('data:image/webp')) d = c.toDataURL('image/jpeg', q); URL.revokeObjectURL(img.src); res(d); }; img.onerror = rej; img.src = URL.createObjectURL(file); });
+let pics = [];
+$('pics').onchange = async (e) => {
+  const files = [...e.target.files].slice(0, 3); pics = []; $('thumbs').innerHTML = '';
+  for (let side = 1280, q = 0.72; side >= 640; side -= 160, q -= 0.06) { pics = []; for (const f of files) pics.push(await shrink(f, side, q)); if (pics.reduce((a, d) => a + d.length, 0) < 700000) break; }
+  for (const d of pics) { const i = document.createElement('img'); i.src = d; $('thumbs').appendChild(i); }
+};
+$('form').onsubmit = async (e) => {
+  e.preventDefault(); if (!user) return; const text = $('text').value.trim(); if (!text) return;
+  $('send').disabled = true; $('sendMsg').innerHTML = '<p class="sub">보내는 중…</p>';
+  try {
+    await addDoc(collection(db, 'reports'), { uid: user.uid, name: user.displayName || '', kind: $('kind').value, course: $('course').value, text, pics,
+      env, bluetooth: bt, ua: ua.slice(0, 300), screen: `${screen.width}x${screen.height}`, at: serverTimestamp(), status: 'new' });
+    $('sendMsg').innerHTML = '<div class="note ok">고맙습니다! 신고가 접수됐어요. 확인 후 고쳐 나갈게요.</div>'; $('text').value = ''; $('pics').value = ''; $('thumbs').innerHTML = ''; pics = [];
+  } catch (err) { $('sendMsg').innerHTML = '<div class="note warn">보내지 못했어요. 잠시 뒤 다시 눌러 주세요. (' + (err.code || err.message) + ')</div>'; }
+  $('send').disabled = false;
+};
+</script>
+<footer>© 2026 무무 스튜디오 · 문의 <a href="mailto:moomooissue@gmail.com">moomooissue@gmail.com</a><br><br><a href="privacy.html">개인정보처리방침</a><a href="delete-account.html">계정 삭제 요청</a><a href="report.html">오류 신고</a></footer>
+</body></html>
