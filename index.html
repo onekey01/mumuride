@@ -40,6 +40,7 @@ body{background:#fff}
 .intro{max-width:1240px;margin:40px auto 0;padding:0 24px}
 .intro-in{border-radius:24px;padding:36px;background:linear-gradient(120deg,#f28c1b,#f25b3a 55%,#c2408f);color:#fff;text-align:center}
 .intro h2{font-size:34px;margin:0 0 20px;letter-spacing:-1px}
+.iv-wrap{position:relative}.iv-snd{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:800;font-size:16px;cursor:pointer}.iv-snd.off{display:none}
 .intro video{width:100%;border-radius:16px;display:block;background:#000;aspect-ratio:16/9}
 .grid8{display:flex;flex-wrap:wrap;justify-content:center}.grid8 .g{flex:0 0 calc(25% - 14px)}
 .media.need{background:linear-gradient(135deg,#fff4e3,#ffe0b8);display:grid;place-items:center;aspect-ratio:auto;padding:28px 0}
@@ -89,7 +90,7 @@ body{background:#fff}
 
 <section class="intro" id="intro"><div class="intro-in">
 <h2>무무 라이딩, 1분 만에 보기</h2>
-<video id="iv" src="img/intro_s.mp4" poster="img/intro.jpg" controls playsinline preload="metadata"></video>
+<div class="iv-wrap"><video id="iv" src="img/intro_s.mp4" poster="img/intro.jpg" autoplay muted loop playsinline preload="auto"></video><button class="iv-snd" id="ivs">🔊 소리 켜고 보기</button></div>
 </div></section>
 
 <!-- 무료 테스트 안내 (2026-12-21 무무 님: 브라우저로 시작, 선착순 100명 — 아이폰 이용자는 실제로 탈 수 없어 인원에서 뺌) -->
@@ -163,6 +164,9 @@ body{background:#fff}
 <script>
 const top_=document.getElementById('top');addEventListener('scroll',()=>top_.classList.toggle('solid',scrollY>60));
 const v=document.getElementById('hv'),b=document.getElementById('hp');b.onclick=()=>{if(v.paused){v.play();b.textContent='II'}else{v.pause();b.textContent='▶'}};
-document.querySelector('a[href="#intro"]').addEventListener('click',()=>setTimeout(()=>{const x=document.getElementById('iv');x.play&&x.play().catch(()=>{})},600));
+const iv=document.getElementById('iv'),ivs=document.getElementById('ivs');
+function ivSound(){iv.muted=false;iv.currentTime=0;iv.controls=true;iv.play().catch(()=>{});ivs.classList.add('off')}
+ivs.onclick=ivSound;
+document.querySelector('a[href="#intro"]').addEventListener('click',()=>setTimeout(ivSound,600));
 </script>
 </body></html>
